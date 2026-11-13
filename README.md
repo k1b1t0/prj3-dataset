@@ -86,21 +86,25 @@ Each dataset is exported in both **JSONL** and **CSV** formats with identical sc
 
 Effort estimation is based on empirical code churn (Kamei et al., *IEEE TSE 2013*):
 
-$$H_i = 1.0 + 0.8 \cdot \ln(1 + \text{churn})$$
+$$
+H_i = 1.0 + 0.8 \cdot \ln(1 + \text{churn})
+$$
 
-where $\text{churn} = \text{lines\_added} + \text{lines\_deleted}$.
+where $\text{churn} = \text{lines\\_added} + \text{lines\\_deleted}$.
 
 #### Fibonacci Story Point Quantization ($e_i \in \{1, 2, 3, 5, 8\}$)
 
 Using base parameter $e_0 = 1.2$ with geometric threshold intervals:
 
-$$e_i = \begin{cases}
+$$
+e_i = \begin{cases}
 1 & \text{if } H_i \le e_0 \sqrt{1 \times 2} \approx 1.70\text{h} \\
 2 & \text{if } 1.70\text{h} < H_i \le e_0 \sqrt{2 \times 3} \approx 2.94\text{h} \\
 3 & \text{if } 2.94\text{h} < H_i \le e_0 \sqrt{3 \times 5} \approx 4.65\text{h} \\
 5 & \text{if } 4.65\text{h} < H_i \le e_0 \sqrt{5 \times 8} \approx 7.59\text{h} \\
 8 & \text{if } H_i > 7.59\text{h}
-\end{cases}$$
+\end{cases}
+$$
 
 ### 3.4. Dynamic Sprints Timeline ($K$)
 
@@ -113,16 +117,20 @@ The release horizon ($K = 15$ sprints) partitions vulnerabilities using their Un
 
 Remediation deadlines comply with industry security policies (PCI-DSS 6.3.3 / CISA BOD 22-01):
 
-$$\text{sprint\_deadline} = \text{sprint\_discovered} + \Delta(r_i)$$
+$$
+\text{sprint\\_deadline} = \text{sprint\\_discovered} + \Delta(r_i)
+$$
 
 where the SLA sprint offset $\Delta(r_i)$ is defined as:
 
-$$\Delta(r_i) = \begin{cases}
+$$
+\Delta(r_i) = \begin{cases}
 1 & \text{if } r_i \ge 9.0 \quad (\text{Critical}) \\
 2 & \text{if } 7.0 \le r_i < 9.0 \quad (\text{High}) \\
 3 & \text{if } 4.0 \le r_i < 7.0 \quad (\text{Medium}) \\
 4 & \text{if } r_i < 4.0 \quad (\text{Low})
-\end{cases}$$
+\end{cases}
+$$
 
 ---
 
