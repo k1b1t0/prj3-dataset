@@ -71,7 +71,15 @@ def map_cwe_to_owasp(cwe_val):
 # ==============================================================================
 
 # 1. Khởi tạo đồ thị cây MITRE CWE-1000 từ XML
-tree = ET.parse('cwec_v4.15.xml')
+import os
+xml_path = 'cwec_v4.15.xml'
+if not os.path.exists(xml_path):
+    # Thử tìm ở thư mục cha nếu được gọi từ thư mục con (ví dụ: draft/)
+    parent_path = os.path.join(os.path.dirname(__file__), 'cwec_v4.15.xml')
+    if os.path.exists(parent_path):
+        xml_path = parent_path
+
+tree = ET.parse(xml_path)
 root = tree.getroot()
 ns = {'cwe': 'http://cwe.mitre.org/cwe-7'}
 
