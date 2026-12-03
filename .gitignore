@@ -51,3 +51,8 @@ draft/
 old/
 # Legacy archived code
 old/
+
+RTK.md
+.codex/
+AGENTS.md
+.agents/
