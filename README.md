@@ -68,7 +68,7 @@ Each dataset is exported in both **JSONL** and **CSV** formats with identical sc
 ### 3.1. Skill Taxonomy Mapping (`CWE -> Skill`)
 
 
-- **Option 1 (Default - OWASP Top 10 2021)**: [MITRE CWE-1344](https://cwe.mitre.org/data/definitions/1344.html)  
+- **Option 1 (Default - OWASP Top 10 2021)**: [MITRE CWE-1344](https://cwe.mitre.org/data/definitions/1344.html)
 - **Option 2 (Comprehensive Research Concepts - 10 Pillars)**: [MITRE CWE-1000](https://cwe.mitre.org/data/definitions/1000.html)
 
 ### 3.2. Risk Score ($r_i$)
@@ -84,7 +84,7 @@ Each dataset is exported in both **JSONL** and **CSV** formats with identical sc
 
 ### 3.3. Remediation Effort ($H_i$ & $e_i$)
 
-Effort estimation is based on empirical code churn (Kamei et al., *IEEE TSE 2013*):
+Effort estimation is based on empirical code churn:
 
 $$
 H_i = 1.0 + 0.8 \cdot \ln(1 + \text{churn})
