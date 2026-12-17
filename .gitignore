@@ -43,16 +43,16 @@ MANIFEST
 .env.*.local
 
 # --- Projects ---
-target/
 visualize_graph.py
 visualize_sprints.py
-raw/
+raw/*
+!raw/morefixes_clean_corpus.parquet
+!raw/morefixes_clean_fc.parquet
+!raw/cache/
+!raw/cache/*.json
+morefixes_experiments/
 draft/
-old/
 # Legacy archived code
 old/
 
-RTK.md
-.codex/
 AGENTS.md
-.agents/
