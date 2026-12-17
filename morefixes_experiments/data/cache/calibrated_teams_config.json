@@ -1,0 +1,199 @@
+{
+  "K_STAR": 4,
+  "B1_Compact": {
+    "repo_to_team": {
+      "https://github.com/FreeRDP/FreeRDP": "t1",
+      "https://github.com/ImageMagick/ImageMagick": "t1",
+      "https://github.com/ImageMagick/ImageMagick6": "t1",
+      "https://github.com/radareorg/radare2": "t1",
+      "https://github.com/strukturag/libde265": "t1",
+      "https://github.com/jerryscript-project/jerryscript": "t2",
+      "https://github.com/redis/redis": "t2",
+      "https://github.com/gpac/gpac": "t2",
+      "https://github.com/MISP/MISP": "t3",
+      "https://github.com/OpenNMS/opennms": "t3",
+      "https://github.com/apache/airflow": "t3",
+      "https://github.com/chamilo/chamilo-lms": "t3",
+      "https://github.com/openemr/openemr": "t3",
+      "https://github.com/pimcore/pimcore": "t3",
+      "https://github.com/discourse/discourse": "t4",
+      "https://github.com/moodle/moodle": "t4",
+      "https://github.com/usememos/memos": "t4",
+      "https://github.com/xwiki/xwiki-platform": "t4"
+    },
+    "skill_matrix": {
+      "t1": {
+        "01": 0.0748,
+        "02": 0.0,
+        "03": 0.5575,
+        "04": 0.5869,
+        "05": 0.5282,
+        "06": 0.0,
+        "07": 0.0,
+        "08": 0.5758,
+        "09": 0.1544,
+        "10": 0.4216
+      },
+      "t2": {
+        "01": 0.0,
+        "02": 0.0,
+        "03": 0.499,
+        "04": 0.4736,
+        "05": 0.606,
+        "06": 0.0,
+        "07": 0.8468,
+        "08": 0.0,
+        "09": 0.0,
+        "10": 0.7569
+      },
+      "t3": {
+        "01": 0.7242,
+        "02": 0.0,
+        "03": 0.1851,
+        "04": 0.0,
+        "05": 0.2592,
+        "06": 0.6484,
+        "07": 0.0,
+        "08": 0.0,
+        "09": 0.838,
+        "10": 0.0564
+      },
+      "t4": {
+        "01": 0.8517,
+        "02": 0.0,
+        "03": 0.3108,
+        "04": 0.0,
+        "05": 0.1556,
+        "06": 0.8749,
+        "07": 0.0,
+        "08": 0.6412,
+        "09": 0.7163,
+        "10": 0.0
+      }
+    },
+    "regimes": {
+      "tight": 11,
+      "nominal": 15,
+      "relaxed": 18
+    },
+    "metrics": {
+      "scenario": "B1_Compact",
+      "formula": "Lift",
+      "param": "-",
+      "tau": 0.5,
+      "infeasible_pct": 0.0,
+      "infeasible_pillars": "None",
+      "skill_coverage_ratio": 0.389,
+      "demand_elig_ratio": 0.375,
+      "avg_elig_teams": 1.5,
+      "elig_on_p03_p09": 1.46,
+      "mean_pairwise_jaccard": 0.177,
+      "elig_load_ratio": 7.69,
+      "skill_std": 0.259,
+      "max_score_when_count_le2": 0.847
+    }
+  },
+  "B2_Main": {
+    "repo_to_team": {
+      "https://github.com/FreeRDP/FreeRDP": "t1",
+      "https://github.com/ImageMagick/ImageMagick": "t1",
+      "https://github.com/ImageMagick/ImageMagick6": "t1",
+      "https://github.com/gpac/gpac": "t1",
+      "https://github.com/radareorg/radare2": "t1",
+      "https://github.com/strukturag/libde265": "t1",
+      "https://github.com/Enalean/tuleap": "t2",
+      "https://github.com/MISP/MISP": "t2",
+      "https://github.com/OpenNMS/opennms": "t2",
+      "https://github.com/Piwigo/Piwigo": "t2",
+      "https://github.com/apache/airflow": "t2",
+      "https://github.com/chamilo/chamilo-lms": "t2",
+      "https://github.com/craftcms/cms": "t2",
+      "https://github.com/froxlor/froxlor": "t2",
+      "https://github.com/openemr/openemr": "t2",
+      "https://github.com/pimcore/pimcore": "t2",
+      "https://github.com/thorsten/phpmyfaq": "t2",
+      "https://github.com/xwiki/xwiki-platform": "t2",
+      "https://github.com/jerryscript-project/jerryscript": "t3",
+      "https://github.com/vyperlang/vyper": "t3",
+      "https://github.com/redis/redis": "t3",
+      "https://github.com/FRRouting/frr": "t3",
+      "https://github.com/qemu/qemu": "t3",
+      "https://github.com/apache/tomcat": "t4",
+      "https://github.com/discourse/discourse": "t4",
+      "https://github.com/moodle/moodle": "t4",
+      "https://github.com/nodejs/node": "t4",
+      "https://github.com/usememos/memos": "t4"
+    },
+    "skill_matrix": {
+      "t1": {
+        "01": 0.0576,
+        "02": 0.0,
+        "03": 0.5586,
+        "04": 0.5619,
+        "05": 0.4663,
+        "06": 0.0,
+        "07": 0.363,
+        "08": 0.5327,
+        "09": 0.1189,
+        "10": 0.5996
+      },
+      "t2": {
+        "01": 0.741,
+        "02": 0.0,
+        "03": 0.1739,
+        "04": 0.0,
+        "05": 0.1631,
+        "06": 0.7649,
+        "07": 0.0,
+        "08": 0.0,
+        "09": 0.8197,
+        "10": 0.0398
+      },
+      "t3": {
+        "01": 0.2978,
+        "02": 0.3612,
+        "03": 0.5099,
+        "04": 0.6291,
+        "05": 0.7315,
+        "06": 0.1482,
+        "07": 0.6934,
+        "08": 0.3612,
+        "09": 0.1515,
+        "10": 0.4313
+      },
+      "t4": {
+        "01": 0.8004,
+        "02": 0.8859,
+        "03": 0.3884,
+        "04": 0.0,
+        "05": 0.331,
+        "06": 0.805,
+        "07": 0.7385,
+        "08": 0.6793,
+        "09": 0.6444,
+        "10": 0.05
+      }
+    },
+    "regimes": {
+      "tight": 15,
+      "nominal": 20,
+      "relaxed": 23
+    },
+    "metrics": {
+      "scenario": "B2_Main",
+      "formula": "Lift",
+      "param": "-",
+      "tau": 0.5,
+      "infeasible_pct": 0.0,
+      "infeasible_pillars": "None",
+      "skill_coverage_ratio": 0.425,
+      "demand_elig_ratio": 0.482,
+      "avg_elig_teams": 1.93,
+      "elig_on_p03_p09": 2.0,
+      "mean_pairwise_jaccard": 0.176,
+      "elig_load_ratio": 1.21,
+      "skill_std": 0.243,
+      "max_score_when_count_le2": 0.739
+    }
+  }
+}

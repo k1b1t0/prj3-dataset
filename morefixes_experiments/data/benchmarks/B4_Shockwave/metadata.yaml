@@ -1,0 +1,30 @@
+scenario_id: B4_Shockwave
+tier: Tier_2_Shockwave
+seed: 42
+T0: '2023-01-01'
+time_axis: published_date
+sprint_range: 2..27
+n_teams: 4
+n_repos: 67
+n_tasks: 681
+n_sprints: 26
+structural_metrics:
+  infeasible_pct: 0.0
+  skill_coverage_ratio: 0.425
+  demand_elig_ratio: 0.482
+  avg_elig_teams: 1.93
+  mean_pairwise_jaccard: 0.176
+  elig_load_ratio: 1.21
+demand_sp:
+  mean: 70.65
+  median: 77.5
+  p90: 106.0
+  max: 138
+capacity_regimes_per_team:
+  tight: 15
+  nominal: 20
+  relaxed: 23
+checksums_sha256:
+  backlog.csv: 83e483f5d36664194cac68c092f10c263b169242242f8b1f89f8740cae64649a
+  backlog.json: 7702ec940e8542a9a8fb65fa7b5ea2589df6263d26d859398b5f908b61ff4660
+  teams_nominal.json: c482d86e906a8be1d2ee1c159ce0c62035f72b5087f4dd02dd744f8ca76ef346

@@ -1,0 +1,30 @@
+scenario_id: B1_Compact
+tier: Tier_1_Empirical
+seed: 42
+T0: '2023-01-01'
+time_axis: published_date
+sprint_range: 2..27
+n_teams: 4
+n_repos: 18
+n_tasks: 485
+n_sprints: 26
+structural_metrics:
+  infeasible_pct: 0.0
+  skill_coverage_ratio: 0.389
+  demand_elig_ratio: 0.375
+  avg_elig_teams: 1.5
+  mean_pairwise_jaccard: 0.177
+  elig_load_ratio: 7.69
+demand_sp:
+  mean: 50.04
+  median: 46.0
+  p90: 91.0
+  max: 99
+capacity_regimes_per_team:
+  tight: 11
+  nominal: 15
+  relaxed: 18
+checksums_sha256:
+  backlog.csv: 4b07fdce7054ead80630ea3a33a189464bfd819be8ce22b0b6fea37472024d02
+  backlog.json: 70ab8a5adb664fda0b6f9e04a688617523b95099bd2068f6963e2b3b65112e8d
+  teams_nominal.json: a8015629b11e24a1b9acec96433306af7c1d6c8187e71e33ef94f01caea6384c
