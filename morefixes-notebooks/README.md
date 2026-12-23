@@ -1,7 +1,7 @@
 # `morefixes-notebooks`
 
 - Bộ dữ liệu CVE thực tế từ MoreFixes (`B1_Compact`, `B2_Main`) kèm EPSS point-in-time động (`sprint_risk.parquet`), dùng cho bài toán **CVE + EPSS + Effort Bayes** gốc (không dùng cho nhánh Remediation-Unit `RQ1/RQ2`).
-- Giữ nguyên bộ notebook gốc `01_ingest.ipynb` → `05_package.ipynb`, `experiments.ipynb`, `plots.ipynb`.
+- Dataset gốc gồm các CVE và commit sửa, nhưng không có dữ liệu cho commit finding (trong quá khứ sử dụng đây để giả lập finding)
 
 ## Chạy nhanh
 - Output đã đóng gói sẵn tại `../target/{B1_Compact,B2_Main}/` và `../target/sprint_risk.{parquet,json}`.

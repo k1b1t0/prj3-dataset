@@ -79,7 +79,6 @@
   },
   "drop_counts": {
     "edit_D": 956,
-    "unfixed_at_head": 711,
     "build_failed_skip": 119,
     "excluded_test": 19,
     "sonar_unavailable": 188,
