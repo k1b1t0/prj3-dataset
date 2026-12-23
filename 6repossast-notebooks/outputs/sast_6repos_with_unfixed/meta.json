@@ -1,0 +1,97 @@
+{
+  "name": "sast_6repos_with_unfixed",
+  "source_type": "sast_6repos",
+  "n_findings": 810,
+  "n_fixed": 99,
+  "n_unfixed": 711,
+  "n_fix_commits": 25,
+  "sprint_start": 1,
+  "sprint_end": 204,
+  "capacities": {
+    "tight": 8.0,
+    "nominal": 10.0,
+    "relaxed": 14.5
+  },
+  "n_projects": 5,
+  "projects": [
+    "giraph",
+    "mall-swarm",
+    "skywalking",
+    "spring-cloud-stream",
+    "train-ticket"
+  ],
+  "project_time_axis": {
+    "giraph": {
+      "n_findings": 7,
+      "t_start": "2012-02-16",
+      "t_end": "2016-08-08",
+      "rel_sprints": 117,
+      "active_sprints": 6,
+      "abs_sprint_range": [
+        1,
+        117
+      ]
+    },
+    "mall-swarm": {
+      "n_findings": 37,
+      "t_start": "2018-04-16",
+      "t_end": "2024-08-07",
+      "rel_sprints": 165,
+      "active_sprints": 12,
+      "abs_sprint_range": [
+        161,
+        326
+      ]
+    },
+    "skywalking": {
+      "n_findings": 314,
+      "t_start": "2018-10-15",
+      "t_end": "2026-07-03",
+      "rel_sprints": 202,
+      "active_sprints": 119,
+      "abs_sprint_range": [
+        174,
+        376
+      ]
+    },
+    "spring-cloud-stream": {
+      "n_findings": 80,
+      "t_start": "2020-06-02",
+      "t_end": "2026-06-22",
+      "rel_sprints": 158,
+      "active_sprints": 50,
+      "abs_sprint_range": [
+        217,
+        375
+      ]
+    },
+    "train-ticket": {
+      "n_findings": 372,
+      "t_start": "2018-01-03",
+      "t_end": "2021-09-02",
+      "rel_sprints": 96,
+      "active_sprints": 20,
+      "abs_sprint_range": [
+        154,
+        249
+      ]
+    }
+  },
+  "drop_counts": {
+    "edit_D": 956,
+    "unfixed_at_head": 711,
+    "build_failed_skip": 119,
+    "excluded_test": 19,
+    "sonar_unavailable": 188,
+    "sast_full_verified": 5,
+    "timeout_skip": 6
+  },
+  "cofix_finding_pct": 87.9,
+  "effort_dist": {
+    "1": 17,
+    "2": 40,
+    "3": 585,
+    "5": 31,
+    "8": 137
+  }
+}

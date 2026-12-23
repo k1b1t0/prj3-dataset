@@ -1,0 +1,172 @@
+{
+  "batik": {
+    "n_findings": 96,
+    "n_commits": 42,
+    "active_sprints": 15,
+    "capacities": {
+      "tight": 8.0,
+      "nominal": 9.0,
+      "relaxed": 10.0
+    },
+    "achieved_rho_active": {
+      "tight": 0.4375,
+      "nominal": 0.3889,
+      "relaxed": 0.35
+    },
+    "max_e_floored": true,
+    "cofix_pct": 77.1
+  },
+  "felix": {
+    "n_findings": 74,
+    "n_commits": 26,
+    "active_sprints": 13,
+    "capacities": {
+      "tight": 8.0,
+      "nominal": 9.0,
+      "relaxed": 10.0
+    },
+    "achieved_rho_active": {
+      "tight": 0.4952,
+      "nominal": 0.4402,
+      "relaxed": 0.3962
+    },
+    "max_e_floored": true,
+    "cofix_pct": 82.4
+  },
+  "cocoon": {
+    "n_findings": 62,
+    "n_commits": 21,
+    "active_sprints": 15,
+    "capacities": {
+      "tight": 8.0,
+      "nominal": 9.0,
+      "relaxed": 10.0
+    },
+    "achieved_rho_active": {
+      "tight": 0.3896,
+      "nominal": 0.3463,
+      "relaxed": 0.3117
+    },
+    "max_e_floored": true,
+    "cofix_pct": 82.3
+  },
+  "hive": {
+    "n_findings": 43,
+    "n_commits": 25,
+    "active_sprints": 13,
+    "capacities": {
+      "tight": 8.0,
+      "nominal": 9.0,
+      "relaxed": 10.0
+    },
+    "achieved_rho_active": {
+      "tight": 0.375,
+      "nominal": 0.3333,
+      "relaxed": 0.3
+    },
+    "max_e_floored": true,
+    "cofix_pct": 51.2
+  },
+  "configuration": {
+    "n_findings": 23,
+    "n_commits": 6,
+    "active_sprints": 5,
+    "capacities": {
+      "tight": 8.0,
+      "nominal": 9.0,
+      "relaxed": 10.0
+    },
+    "achieved_rho_active": {
+      "tight": 0.25,
+      "nominal": 0.2222,
+      "relaxed": 0.2
+    },
+    "max_e_floored": true,
+    "cofix_pct": 82.6
+  },
+  "commons-io": {
+    "n_findings": 22,
+    "n_commits": 7,
+    "active_sprints": 3,
+    "capacities": {
+      "tight": 5.0,
+      "nominal": 5.8,
+      "relaxed": 8.3
+    },
+    "achieved_rho_active": {
+      "tight": 0.75,
+      "nominal": 0.6466,
+      "relaxed": 0.4518
+    },
+    "max_e_floored": false,
+    "cofix_pct": 90.9
+  },
+  "santuario": {
+    "n_findings": 17,
+    "n_commits": 16,
+    "active_sprints": 1,
+    "capacities": {
+      "tight": 25.0,
+      "nominal": 32.7,
+      "relaxed": 47.2
+    },
+    "achieved_rho_active": {
+      "tight": 0.85,
+      "nominal": 0.6498,
+      "relaxed": 0.4502
+    },
+    "max_e_floored": false,
+    "cofix_pct": 11.8
+  },
+  "httpclient": {
+    "n_findings": 17,
+    "n_commits": 7,
+    "active_sprints": 7,
+    "capacities": {
+      "tight": 8.0,
+      "nominal": 9.0,
+      "relaxed": 10.0
+    },
+    "achieved_rho_active": {
+      "tight": 0.192,
+      "nominal": 0.1706,
+      "relaxed": 0.1536
+    },
+    "max_e_floored": true,
+    "cofix_pct": 82.4
+  },
+  "collections": {
+    "n_findings": 15,
+    "n_commits": 9,
+    "active_sprints": 6,
+    "capacities": {
+      "tight": 8.0,
+      "nominal": 9.0,
+      "relaxed": 10.0
+    },
+    "achieved_rho_active": {
+      "tight": 0.4479,
+      "nominal": 0.3981,
+      "relaxed": 0.3583
+    },
+    "max_e_floored": true,
+    "cofix_pct": 60.0
+  },
+  "jxpath": {
+    "n_findings": 13,
+    "n_commits": 9,
+    "active_sprints": 7,
+    "capacities": {
+      "tight": 5.0,
+      "nominal": 6.0,
+      "relaxed": 7.0
+    },
+    "achieved_rho_active": {
+      "tight": 0.2071,
+      "nominal": 0.1726,
+      "relaxed": 0.148
+    },
+    "max_e_floored": true,
+    "cofix_pct": 61.5
+  }
+}

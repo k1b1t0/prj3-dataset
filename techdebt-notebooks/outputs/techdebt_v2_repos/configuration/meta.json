@@ -1,0 +1,123 @@
+{
+  "name": "td_v2_repo_configuration",
+  "source_type": "techdebt_v2_ban_a_fullpath",
+  "portfolio_type": "independent_single_repo",
+  "H_sim": 26,
+  "sprint_start": 1,
+  "sprint_end": 26,
+  "max_deadline": 29,
+  "n_findings": 23,
+  "n_fixed": 23,
+  "n_unfixed": 0,
+  "n_fix_commits": 6,
+  "n_projects": 1,
+  "projects": [
+    "configuration"
+  ],
+  "capacities": {
+    "tight": 8.0,
+    "nominal": 9.0,
+    "relaxed": 10.0
+  },
+  "capacity_calibration": {
+    "method": "pure_ZLA_target_rho (strict tight<nominal<relaxed)",
+    "rho_targets": {
+      "tight": 0.85,
+      "nominal": 0.65,
+      "relaxed": 0.45
+    },
+    "total_e_sp": 40.0,
+    "max_e_sp": 8.0,
+    "active_sprints": 5,
+    "n_teams": 4,
+    "max_e_floored": true,
+    "achieved_rho_active": {
+      "tight": 0.25,
+      "nominal": 0.2222,
+      "relaxed": 0.2
+    }
+  },
+  "team_calibration": {
+    "method": "R1_Repo_CWE_Cluster + Lift (unfiltered < T0)",
+    "k_star": 4,
+    "tau": 0.5,
+    "seed": 42,
+    "n_hist_rows": 8789,
+    "n_hist_repos": 31,
+    "hist_skills_covered": [
+      "PILLAR_03",
+      "PILLAR_04",
+      "PILLAR_05",
+      "PILLAR_06",
+      "PILLAR_07",
+      "PILLAR_08",
+      "PILLAR_09",
+      "PILLAR_10"
+    ],
+    "silhouette": 0.4377,
+    "mean_pairwise_jaccard": 0.1867
+  },
+  "drop_counts_pre_split": {
+    "non_java": 4989,
+    "test_path": 18413,
+    "example_path": 435,
+    "generated_path": 689
+  },
+  "drop_counts_sim_ban_a": {},
+  "match_modes_sim_only": {
+    "full_path_git_diff": 481
+  },
+  "full_path_verified_pct": 2091.3,
+  "basename_collision_rate_pct": 0.0,
+  "cofix_finding_pct": 82.6,
+  "effort_dist": {
+    "1": 12,
+    "2": 10,
+    "8": 1
+  },
+  "type_dist": {
+    "BUG": 13,
+    "VULNERABILITY": 10
+  },
+  "repo_windows": {
+    "configuration": {
+      "t0_repo": "2003-12-23",
+      "t_sim_start": "2004-08-03",
+      "s0": 17,
+      "s_end_repo": 42,
+      "n_hist_unfiltered": 10,
+      "n_sim_unfiltered": 42,
+      "n_sim_fixed_ban_a": 23,
+      "n_sim_commits_ban_a": 6
+    }
+  },
+  "v4_online_feasibility": {
+    "tight": {
+      "mode": "online_arrival_cohort_diagnostic",
+      "n_online_groups": 8,
+      "raw_feasible_pct": 87.5,
+      "n_chunks": 9,
+      "chunk_feasible_pct": 100.0
+    },
+    "nominal": {
+      "mode": "online_arrival_cohort_diagnostic",
+      "n_online_groups": 8,
+      "raw_feasible_pct": 100.0,
+      "n_chunks": 8,
+      "chunk_feasible_pct": 100.0
+    },
+    "relaxed": {
+      "mode": "online_arrival_cohort_diagnostic",
+      "n_online_groups": 8,
+      "raw_feasible_pct": 100.0,
+      "n_chunks": 8,
+      "chunk_feasible_pct": 100.0
+    }
+  },
+  "zla_audit": {
+    "window_selection": "Stage A: unfiltered CREATION_DATE arrivals (s0 >= 2)",
+    "teams": "R1_Repo_CWE + Lift (K*=4, tau=0.50) from unfiltered df_hist (< T0)",
+    "c_i": "1.0 on clean_fixed; Laplace(alpha=5) by RULE from df_hist with CLOSE_DATE < T0_repo on with_unfixed",
+    "ban_a_filter": "Stage B: exact full_path match in techdebt_git_diff_cache.parquet with change_type in ('M','R_edit') AND LINES_ADDED > 0"
+  }
+}

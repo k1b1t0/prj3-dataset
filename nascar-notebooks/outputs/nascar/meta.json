@@ -1,0 +1,111 @@
+{
+  "name": "nascar",
+  "source_type": "nascar_clean",
+  "H_sim": 26,
+  "sprint_start": 1,
+  "sprint_end": 26,
+  "max_deadline": 29,
+  "n_findings": 219,
+  "n_fixed": 219,
+  "n_fix_commits": 66,
+  "n_projects": 28,
+  "projects": [
+    "Ant-Media-Server",
+    "JSqlParser",
+    "OpenPDF",
+    "XChange",
+    "apollo",
+    "aviatorscript",
+    "dubbo-admin",
+    "hertzbeat",
+    "jackson-databind",
+    "javassist",
+    "jetcache",
+    "jfinal",
+    "jitsi",
+    "jjwt",
+    "jsoup",
+    "kafka",
+    "lettuce",
+    "light-4j",
+    "megabasterd",
+    "nacos",
+    "orientdb",
+    "oshi",
+    "questdb",
+    "sofa-jraft",
+    "spring-cloud-alibaba",
+    "spring-cloud-gateway",
+    "tablesaw",
+    "unidbg"
+  ],
+  "capacities": {
+    "tight": 7.7,
+    "nominal": 10.0,
+    "relaxed": 14.5
+  },
+  "capacity_calibration": {
+    "achieved_rho_active": {
+      "tight": 0.8482,
+      "nominal": 0.6531,
+      "relaxed": 0.4504
+    },
+    "max_e_floored": false
+  },
+  "team_calibration": {
+    "method": "R1_Repo_CWE_Cluster + Lift (disjoint held-out repos, NO label filter)",
+    "n_hist_repos": 33,
+    "n_hist_rows": 884,
+    "held_out_repos": [
+      "Digital",
+      "GCViewer",
+      "Java-WebSocket",
+      "Mindustry",
+      "My-Blog",
+      "MyPerf4J",
+      "OpenRefine",
+      "arthas",
+      "atmosphere",
+      "awaitility",
+      "conductor",
+      "dropwizard",
+      "error-prone",
+      "flowable-engine",
+      "hutool",
+      "incubator-seata",
+      "incubator-streampark",
+      "javacpp",
+      "jsonschema2pojo",
+      "logstash",
+      "maven",
+      "netty-socketio",
+      "red5-server",
+      "reflections",
+      "ripme",
+      "shopizer",
+      "sofa-boot",
+      "spring-cloud-netflix",
+      "webmagic",
+      "xxl-job",
+      "zaproxy",
+      "zipkin",
+      "zuul"
+    ],
+    "overlap_with_sim_repos": 0
+  },
+  "skill_dist": {
+    "PILLAR_03": 198,
+    "PILLAR_05": 7,
+    "PILLAR_06": 6,
+    "PILLAR_10": 8
+  },
+  "dominant_skill_pct": 90.4,
+  "drop_counts": {
+    "non_security": 1080896,
+    "test_path": 362
+  },
+  "trace_methods": {
+    "git_blame": 341,
+    "git_log_L": 2
+  }
+}

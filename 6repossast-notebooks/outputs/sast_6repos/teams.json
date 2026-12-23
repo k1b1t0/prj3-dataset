@@ -1,0 +1,38 @@
+[
+  {
+    "team_id": 0,
+    "name": "Team-1",
+    "skills": [
+      "PILLAR_01",
+      "PILLAR_03",
+      "PILLAR_06",
+      "PILLAR_09"
+    ]
+  },
+  {
+    "team_id": 1,
+    "name": "Team-2",
+    "skills": [
+      "PILLAR_01",
+      "PILLAR_03",
+      "PILLAR_06"
+    ]
+  },
+  {
+    "team_id": 2,
+    "name": "Team-3",
+    "skills": [
+      "PILLAR_03",
+      "PILLAR_06",
+      "PILLAR_09"
+    ]
+  },
+  {
+    "team_id": 3,
+    "name": "Team-4",
+    "skills": [
+      "PILLAR_03",
+      "PILLAR_08"
+    ]
+  }
+]

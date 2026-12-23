@@ -1,176 +1,24 @@
-# prj3-dataset-crawl
+# `prj3-dataset-crawl` (`feat/repro-datasets`)
 
----
+- Kho tái lập `4` bộ dữ liệu cho **Remediation-Unit Scheduling (`project 3`)**, đóng gói sẵn output nhẹ (`backlog.json`, `teams.json`, `meta.json`, cache diff/intro) để chạy offline không cần tải raw nặng.
 
-## 1. Benchmark Datasets
+## So sánh nhanh 4 bộ dữ liệu
+| Thư mục | Vai trò | `n` (`fixed`) | Repos | Commits | `%MultiF` | `%LowHitch` (strict / `any>`) | `File F1` | `Mod F1` | `Mod+CWE F1` | Caps (T/N/R) | `rho_act` (T/N/R) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
+| [`morefixes-notebooks/`](./morefixes-notebooks/) | CVE + EPSS động (`B1_Compact` / `B2_Main`, *không dùng cho `RQ1/RQ2`*) | 485 / 635 | 18 / 28 | 436 / 582 | — | — | — | — | — | 11/13/21 · 12/16/21 | 1.05/0.89/0.55 · 1.27/0.95/0.73 |
+| [`techdebt-notebooks/`](./techdebt-notebooks/) | **Chính** (`VULN+BUG` Bản A, `100% full_path`) | 481 (481) | 29 | 211 | 74.43% | 2.14% / 44.29% | 0.8480 | 0.2506 | 0.4987 | 16.6/21.7/31.4 | 0.85/0.65/0.45 |
+| [`6repossast-notebooks/`](./6repossast-notebooks/) | Đối chứng SAST lịch sử (nhỏ, thưa) | 99 (99) | 4 | 25 | 87.88% | 3.33% / 13.33% | 0.5611 | 0.2465 | 0.4004 | 8.0/10.0/14.5 | 0.24/0.19/0.13 |
+| [`nascar-notebooks/`](./nascar-notebooks/) | **Phụ** (SAST đa công cụ, `File F1` thấp) | 219 (219) | 28 | 66 | 84.93% | 31.58% / 57.89% | 0.3398 | 0.5041 | 0.4814 | 7.7/10.0/14.5 | 0.85/0.65/0.45 |
 
+## Hướng dẫn pull & chạy lại (3 bước)
+1. `git checkout feat/repro-datasets`
+2. Chạy offline `stats_rq1_rq2.ipynb` trong 3 cụm mới (`techdebt-notebooks`, `6repossast-notebooks`, `nascar-notebooks`):
+   `jupyter nbconvert --to notebook --execute --inplace <dir>/stats_rq1_rq2.ipynb`
+   *(Với `morefixes-notebooks/`, xem `README.md` và `PIPELINE.md` để chạy lại `01` → `05` từ PostgreSQL hoặc đọc thẳng `target/{B1_Compact,B2_Main}/`.)*
+3. Tái lập từ raw (tùy chọn): đặt biến môi trường (`MOREFIXES_DB_URI`, `TECHDEBT_DB_PATH`, `SAST_RAW_JSONL`, `NASCAR_PARQUET_PATH`, `NASCAR_CAT_CSV`, `CWE_XML_PATH`) rồi chạy `01_build_*.ipynb`. Raw nặng (`*.db`, `deduplicated.parquet`, `*.sql.gz`, `*.zip`, `1002_vulnerabilities_backlog.jsonl`, `repos_cache/`) bị chặn trong `.gitignore`.
 
-1. **Manual Crawl (`manual_crawl_backlog.*`)**:
-   - Curated dataset crawled from microservice architectures.
-   - Total findings: 2,103 vulnerabilities.
-2. **MSR 2020 Big-Vul (`msr_backlog.*`)**:
-   - C/C++ vulnerabilities extracted from open-source GitHub repositories (https://dl.acm.org/doi/10.1145/3379597.3387501).
-   - Total findings: 3,686 vulnerabilities.
-3. **CVEfixes (`cvefixes_backlog.*`)**:
-   - Multi-language vulnerability dataset (https://arxiv.org/abs/2107.08760).
-   - Total findings: 11,984 vulnerabilities.
-
----
-
-## 2. Standardized Schema Specification
-
-Each dataset is exported in both **JSONL** and **CSV** formats with identical schemas:
-
-```json
-{
-  "id": 1,
-  "title": "CVE-2018-1000851",
-  "cwe": "CWE-79",
-  "repository": "jenkinsci/jenkins",
-  "asset_module": "jenkins/core",
-  "r_i": 8.8,
-  "e_i": 3,
-  "skill": "03",
-  "commit_timestamp": 1544458315,
-  "sprint_discovered": 1,
-  "sprint_deadline": 3,
-  "fixing_info": {
-    "commit_id": "7df5f56b9c968f",
-    "file_path": "core/src/main/java/hudson/model/View.java",
-    "lines_added": 12,
-    "lines_deleted": 4,
-    "churn": 16
-  }
-}
-```
-
-### Field Definitions
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | Integer | Unique vulnerability finding ID. |
-| `title` | String | Vulnerability identifier or CVE code. |
-| `cwe` | String / List | Common Weakness Enumeration identifier. |
-| `repository` | String | Target repository name or identifier. |
-| `asset_module` | String | Microservice or sub-module path. |
-| `r_i` | Float | CVSS risk score $[0.1, 10.0]$. |
-| `e_i` | Integer | Remediation effort in Fibonacci Story Points $\{1, 2, 3, 5, 8\}$. |
-| `skill` | String | Security skill category code (`01` - `10`). |
-| `commit_timestamp` | Float / Int | Unix epoch timestamp (in seconds). |
-| `sprint_discovered` | Integer | Sprint index where vulnerability is discovered ($a_i$). |
-| `sprint_deadline` | Integer | Latest sprint required to remediate ($b_i$). |
-| `fixing_info` | Object | *(Optional metadata)* Git fix details (commit, path, churn). |
-
----
-
-## 3. Metric Formulations & Transformation Rules
-
-### 3.1. Skill Taxonomy Mapping (`CWE -> Skill`)
-
-
-- **Option 1 (Default - OWASP Top 10 2021)**: [MITRE CWE-1344](https://cwe.mitre.org/data/definitions/1344.html)
-- **Option 2 (Comprehensive Research Concepts - 10 Pillars)**: [MITRE CWE-1000](https://cwe.mitre.org/data/definitions/1000.html)
-
-### 3.2. Risk Score ($r_i$)
-
-- **MSR Big-Vul & CVEfixes**: Utilize native CVSS base scores ($[0.1, 10.0]$)
-- **Manual Crawl**: Mapped from the [FIRST CVSS v3.1 Qualitative Severity Rating Scale](https://www.first.org/cvss/v3.1/specification-document#5-Qualitative-Severity-Rating-Scale):
-  - `CRITICAL`: $9.5$
-  - `HIGH`: $8.0$
-  - `WARNING`: $6.5$
-  - `MEDIUM`: $6.0$
-  - `LOW`: $3.0$
-  - `INFO`: $1.5$
-
-### 3.3. Remediation Effort ($H_i$ & $e_i$)
-
-Effort estimation is based on empirical code churn:
-
-$$
-H_i = 1.0 + 0.8 \cdot \ln(1 + \text{churn})
-$$
-
-where $\text{churn} = \text{lines\\_added} + \text{lines\\_deleted}$.
-
-#### Fibonacci Story Point Quantization ($e_i \in \{1, 2, 3, 5, 8\}$)
-
-Using base parameter $e_0 = 1.2$ with geometric threshold intervals:
-
-$$
-e_i = \begin{cases}
-1 & \text{if } H_i \le e_0 \sqrt{1 \times 2} \approx 1.70\text{h} \\
-2 & \text{if } 1.70\text{h} < H_i \le e_0 \sqrt{2 \times 3} \approx 2.94\text{h} \\
-3 & \text{if } 2.94\text{h} < H_i \le e_0 \sqrt{3 \times 5} \approx 4.65\text{h} \\
-5 & \text{if } 4.65\text{h} < H_i \le e_0 \sqrt{5 \times 8} \approx 7.59\text{h} \\
-8 & \text{if } H_i > 7.59\text{h}
-\end{cases}
-$$
-
-### 3.4. Dynamic Sprints Timeline ($K$)
-
-The release horizon ($K = 15$ sprints) partitions vulnerabilities using their Unix `commit_timestamp` through one of two methods:
-
-1. **Uniform Timeline Cut (Global)**: Sorts all vulnerabilities globally by `commit_timestamp` and cuts into $K$ equal quantiles.
-2. **Per-Repository Timeline Cut**: Partitions `commit_timestamp` into $K$ quantiles within each project/repository, preserving individual software development lifecycles.
-
-### 3.5. SLA Deadline Formula ($b_i$)
-
-Remediation deadlines comply with industry security policies (PCI-DSS 6.3.3 / CISA BOD 22-01):
-
-$$
-\text{sprint\\_deadline} = \text{sprint\\_discovered} + \Delta(r_i)
-$$
-
-where the SLA sprint offset $\Delta(r_i)$ is defined as:
-
-$$
-\Delta(r_i) = \begin{cases}
-1 & \text{if } r_i \ge 9.0 \quad (\text{Critical}) \\
-2 & \text{if } 7.0 \le r_i < 9.0 \quad (\text{High}) \\
-3 & \text{if } 4.0 \le r_i < 7.0 \quad (\text{Medium}) \\
-4 & \text{if } r_i < 4.0 \quad (\text{Low})
-\end{cases}
-$$
-
----
-
-## 4. Quick Start
-
-Manage environment and dependencies using [uv](https://github.com/astral-sh/uv):
-
-```bash
-# Sync environment dependencies
-uv sync
-
-# Run Jupyter notebooks to inspect or re-export datasets
-uv run jupyter lab
-```
-
-Each notebook can be executed independently to reproduce the corresponding backlog:
-- `gold_silver_data_ingestion.ipynb` $\rightarrow$ `target/manual_crawl_backlog.*`
-- `msr_data_ingestion.ipynb` $\rightarrow$ `target/msr_backlog.*`
-- `cvefixes_data_ingestion.ipynb` $\rightarrow$ `target/cvefixes_backlog.*`
-
----
-
-## 5. Directory Structure
-
-```
-prj3-dataset-crawl/
-├── pyproject.toml                     # uv project configuration
-├── README.md                          # Benchmark documentation
-├── cwec_v4.15.xml                     # MITRE CWE official taxonomy graph
-├── cwe_mapping.py                     # CWE-1344 and CWE-1000 mapper module
-├── cvefixes_extract.py                # SQL dump extractor for CVEfixes
-├── gold_silver_data_ingestion.ipynb   # Ingestion for Manual Crawl (Train-Ticket & VCC)
-├── msr_data_ingestion.ipynb           # Ingestion for MSR 2020 Big-Vul C/C++
-├── cvefixes_data_ingestion.ipynb      # Ingestion for CVEfixes Multi-language
-├── raw/                               # Raw datasets (CSV, JSON, SQL)
-└── target/                            # Standardized output benchmarks
-    ├── manual_crawl_backlog.csv
-    ├── manual_crawl_backlog.jsonl
-    ├── msr_backlog.csv
-    ├── msr_backlog.jsonl
-    ├── cvefixes_backlog.csv
-    └── cvefixes_backlog.jsonl
-```
+## Checksum dữ liệu raw (chỉ ghi tham chiếu, không commit)
+- `td_V2.db` (`~1.5 GB`, `https://github.com/clowee/The-Technical-Debt-Dataset`): SHA256 `8eb329e5e5690b884b98df824c4b94fc7582c5d610fa3bd12784b1e417b2684e`
+- `deduplicated.parquet` (`~49 MB`, NASCAR): SHA256 `8d626515944fb8ef592e5dc1dfacda52e49ca5db1b8f6f7c82c26456a5f3e52d`
+- `spotbugs_bug_types.csv` (NASCAR): SHA256 `dd96aa55400c48cc351fd1c9704cb18004108a5899d173a5e20920b425e8956c`
+- `1002_vulnerabilities_backlog.jsonl` (`6repossast`): SHA256 `bb391d38a9341d111775c228ba7fab2f69f203dd28273b57bb8b7512e741098c`

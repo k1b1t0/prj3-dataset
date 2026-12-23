@@ -1,0 +1,502 @@
+{
+  "name": "techdebt_v2_with_unfixed",
+  "source_type": "techdebt_v2_ban_a_fullpath",
+  "portfolio_type": "aligned_onset_portfolio",
+  "H_sim": 26,
+  "sprint_start": 1,
+  "sprint_end": 26,
+  "max_deadline": 29,
+  "n_findings": 2413,
+  "n_fixed": 481,
+  "n_unfixed": 1932,
+  "n_fix_commits": 211,
+  "n_projects": 31,
+  "projects": [
+    "archiva",
+    "batik",
+    "bcel",
+    "beanutils",
+    "cayenne",
+    "cocoon",
+    "codec",
+    "collections",
+    "commons-cli",
+    "commons-exec",
+    "commons-fileupload",
+    "commons-io",
+    "commons-jelly",
+    "commons-jexl",
+    "configuration",
+    "daemon",
+    "dbcp",
+    "dbutils",
+    "digester",
+    "felix",
+    "hive",
+    "httpclient",
+    "httpcore",
+    "jxpath",
+    "net",
+    "ognl",
+    "santuario",
+    "thrift",
+    "validator",
+    "vfs",
+    "zookeeper"
+  ],
+  "capacities": {
+    "tight": 83.3,
+    "nominal": 108.9,
+    "relaxed": 157.3
+  },
+  "capacity_calibration": {
+    "method": "pure_ZLA_target_rho (strict tight<nominal<relaxed)",
+    "rho_targets": {
+      "tight": 0.85,
+      "nominal": 0.65,
+      "relaxed": 0.45
+    },
+    "total_e_sp": 7360.0,
+    "max_e_sp": 8.0,
+    "active_sprints": 26,
+    "n_teams": 4,
+    "max_e_floored": false,
+    "achieved_rho_active": {
+      "tight": 0.8496,
+      "nominal": 0.6499,
+      "relaxed": 0.4499
+    }
+  },
+  "team_calibration": {
+    "method": "R1_Repo_CWE_Cluster + Lift (unfiltered < T0)",
+    "k_star": 4,
+    "tau": 0.5,
+    "seed": 42,
+    "n_hist_rows": 8789,
+    "n_hist_repos": 31,
+    "hist_skills_covered": [
+      "PILLAR_03",
+      "PILLAR_04",
+      "PILLAR_05",
+      "PILLAR_06",
+      "PILLAR_07",
+      "PILLAR_08",
+      "PILLAR_09",
+      "PILLAR_10"
+    ],
+    "silhouette": 0.4377,
+    "mean_pairwise_jaccard": 0.1867
+  },
+  "drop_counts_pre_split": {
+    "non_java": 4989,
+    "test_path": 18413,
+    "example_path": 435,
+    "generated_path": 689
+  },
+  "drop_counts_sim_ban_a": {
+    "sim_move_rename_refactor": 304,
+    "sim_lines_added_eq_0_or_missing": 13441,
+    "sim_bulk_regen_gt50": 796
+  },
+  "match_modes_sim_only": {
+    "full_path_git_diff": 481
+  },
+  "full_path_verified_pct": 100.0,
+  "basename_collision_rate_pct": 0.0,
+  "cofix_finding_pct": 74.4,
+  "effort_dist": {
+    "1": 708,
+    "2": 614,
+    "3": 509,
+    "5": 253,
+    "8": 329
+  },
+  "type_dist": {
+    "BUG": 951,
+    "VULNERABILITY": 1462
+  },
+  "repo_windows": {
+    "archiva": {
+      "t0_repo": "2005-12-06",
+      "t_sim_start": "2006-10-24",
+      "s0": 24,
+      "s_end_repo": 49,
+      "n_hist_unfiltered": 42,
+      "n_sim_unfiltered": 354,
+      "n_sim_fixed_ban_a": 3,
+      "n_sim_commits_ban_a": 2
+    },
+    "batik": {
+      "t0_repo": "2000-10-10",
+      "t_sim_start": "2000-10-24",
+      "s0": 2,
+      "s_end_repo": 27,
+      "n_hist_unfiltered": 254,
+      "n_sim_unfiltered": 614,
+      "n_sim_fixed_ban_a": 96,
+      "n_sim_commits_ban_a": 42
+    },
+    "bcel": {
+      "t0_repo": "2001-10-29",
+      "t_sim_start": "2014-09-15",
+      "s0": 337,
+      "s_end_repo": 362,
+      "n_hist_unfiltered": 101,
+      "n_sim_unfiltered": 25,
+      "n_sim_fixed_ban_a": 15,
+      "n_sim_commits_ban_a": 2
+    },
+    "beanutils": {
+      "t0_repo": "2001-12-28",
+      "t_sim_start": "2003-10-03",
+      "s0": 47,
+      "s_end_repo": 72,
+      "n_hist_unfiltered": 11,
+      "n_sim_unfiltered": 9,
+      "n_sim_fixed_ban_a": 4,
+      "n_sim_commits_ban_a": 2
+    },
+    "cayenne": {
+      "t0_repo": "2007-01-21",
+      "t_sim_start": "2007-05-27",
+      "s0": 10,
+      "s_end_repo": 35,
+      "n_hist_unfiltered": 258,
+      "n_sim_unfiltered": 18,
+      "n_sim_fixed_ban_a": 3,
+      "n_sim_commits_ban_a": 3
+    },
+    "cocoon": {
+      "t0_repo": "2003-03-09",
+      "t_sim_start": "2005-11-13",
+      "s0": 71,
+      "s_end_repo": 96,
+      "n_hist_unfiltered": 1223,
+      "n_sim_unfiltered": 1117,
+      "n_sim_fixed_ban_a": 62,
+      "n_sim_commits_ban_a": 21
+    },
+    "codec": {
+      "t0_repo": "2003-04-25",
+      "t_sim_start": "2010-08-20",
+      "s0": 192,
+      "s_end_repo": 217,
+      "n_hist_unfiltered": 5,
+      "n_sim_unfiltered": 6,
+      "n_sim_fixed_ban_a": 6,
+      "n_sim_commits_ban_a": 3
+    },
+    "collections": {
+      "t0_repo": "2001-04-14",
+      "t_sim_start": "2003-01-04",
+      "s0": 46,
+      "s_end_repo": 71,
+      "n_hist_unfiltered": 45,
+      "n_sim_unfiltered": 97,
+      "n_sim_fixed_ban_a": 15,
+      "n_sim_commits_ban_a": 9
+    },
+    "commons-cli": {
+      "t0_repo": "2002-06-10",
+      "t_sim_start": "2007-06-04",
+      "s0": 131,
+      "s_end_repo": 156,
+      "n_hist_unfiltered": 109,
+      "n_sim_unfiltered": 210,
+      "n_sim_fixed_ban_a": 8,
+      "n_sim_commits_ban_a": 1
+    },
+    "commons-exec": {
+      "t0_repo": "2005-08-05",
+      "t_sim_start": "2008-01-04",
+      "s0": 64,
+      "s_end_repo": 89,
+      "n_hist_unfiltered": 11,
+      "n_sim_unfiltered": 2,
+      "n_sim_fixed_ban_a": 1,
+      "n_sim_commits_ban_a": 1
+    },
+    "commons-fileupload": {
+      "t0_repo": "2002-03-24",
+      "t_sim_start": "2006-10-01",
+      "s0": 119,
+      "s_end_repo": 144,
+      "n_hist_unfiltered": 2,
+      "n_sim_unfiltered": 2,
+      "n_sim_fixed_ban_a": 2,
+      "n_sim_commits_ban_a": 1
+    },
+    "commons-io": {
+      "t0_repo": "2002-07-08",
+      "t_sim_start": "2003-03-17",
+      "s0": 19,
+      "s_end_repo": 44,
+      "n_hist_unfiltered": 38,
+      "n_sim_unfiltered": 44,
+      "n_sim_fixed_ban_a": 22,
+      "n_sim_commits_ban_a": 7
+    },
+    "commons-jelly": {
+      "t0_repo": "2002-06-08",
+      "t_sim_start": "2002-06-22",
+      "s0": 2,
+      "s_end_repo": 27,
+      "n_hist_unfiltered": 7,
+      "n_sim_unfiltered": 13,
+      "n_sim_fixed_ban_a": 2,
+      "n_sim_commits_ban_a": 2
+    },
+    "commons-jexl": {
+      "t0_repo": "2002-04-26",
+      "t_sim_start": "2007-09-21",
+      "s0": 142,
+      "s_end_repo": 167,
+      "n_hist_unfiltered": 1587,
+      "n_sim_unfiltered": 1262,
+      "n_sim_fixed_ban_a": 5,
+      "n_sim_commits_ban_a": 4
+    },
+    "configuration": {
+      "t0_repo": "2003-12-23",
+      "t_sim_start": "2004-08-03",
+      "s0": 17,
+      "s_end_repo": 42,
+      "n_hist_unfiltered": 10,
+      "n_sim_unfiltered": 42,
+      "n_sim_fixed_ban_a": 23,
+      "n_sim_commits_ban_a": 6
+    },
+    "daemon": {
+      "t0_repo": "2003-09-04",
+      "t_sim_start": "2009-10-22",
+      "s0": 161,
+      "s_end_repo": 186,
+      "n_hist_unfiltered": 4,
+      "n_sim_unfiltered": 2,
+      "n_sim_fixed_ban_a": 0,
+      "n_sim_commits_ban_a": 0
+    },
+    "dbcp": {
+      "t0_repo": "2001-04-14",
+      "t_sim_start": "2002-04-27",
+      "s0": 28,
+      "s_end_repo": 53,
+      "n_hist_unfiltered": 6,
+      "n_sim_unfiltered": 24,
+      "n_sim_fixed_ban_a": 7,
+      "n_sim_commits_ban_a": 5
+    },
+    "dbutils": {
+      "t0_repo": "2003-11-02",
+      "t_sim_start": "2006-05-14",
+      "s0": 67,
+      "s_end_repo": 92,
+      "n_hist_unfiltered": 1,
+      "n_sim_unfiltered": 6,
+      "n_sim_fixed_ban_a": 6,
+      "n_sim_commits_ban_a": 2
+    },
+    "digester": {
+      "t0_repo": "2004-04-07",
+      "t_sim_start": "2010-12-08",
+      "s0": 175,
+      "s_end_repo": 200,
+      "n_hist_unfiltered": 40,
+      "n_sim_unfiltered": 27,
+      "n_sim_fixed_ban_a": 11,
+      "n_sim_commits_ban_a": 3
+    },
+    "felix": {
+      "t0_repo": "2005-08-16",
+      "t_sim_start": "2006-01-31",
+      "s0": 13,
+      "s_end_repo": 38,
+      "n_hist_unfiltered": 50,
+      "n_sim_unfiltered": 542,
+      "n_sim_fixed_ban_a": 74,
+      "n_sim_commits_ban_a": 26
+    },
+    "hive": {
+      "t0_repo": "2008-09-02",
+      "t_sim_start": "2013-02-26",
+      "s0": 118,
+      "s_end_repo": 143,
+      "n_hist_unfiltered": 2037,
+      "n_sim_unfiltered": 11449,
+      "n_sim_fixed_ban_a": 43,
+      "n_sim_commits_ban_a": 25
+    },
+    "httpclient": {
+      "t0_repo": "2006-12-08",
+      "t_sim_start": "2007-01-05",
+      "s0": 3,
+      "s_end_repo": 28,
+      "n_hist_unfiltered": 12,
+      "n_sim_unfiltered": 24,
+      "n_sim_fixed_ban_a": 17,
+      "n_sim_commits_ban_a": 7
+    },
+    "httpcore": {
+      "t0_repo": "2005-02-19",
+      "t_sim_start": "2006-06-24",
+      "s0": 36,
+      "s_end_repo": 61,
+      "n_hist_unfiltered": 18,
+      "n_sim_unfiltered": 14,
+      "n_sim_fixed_ban_a": 8,
+      "n_sim_commits_ban_a": 3
+    },
+    "jxpath": {
+      "t0_repo": "2001-08-23",
+      "t_sim_start": "2002-03-21",
+      "s0": 16,
+      "s_end_repo": 41,
+      "n_hist_unfiltered": 98,
+      "n_sim_unfiltered": 24,
+      "n_sim_fixed_ban_a": 13,
+      "n_sim_commits_ban_a": 9
+    },
+    "net": {
+      "t0_repo": "2002-04-03",
+      "t_sim_start": "2007-11-07",
+      "s0": 147,
+      "s_end_repo": 172,
+      "n_hist_unfiltered": 2313,
+      "n_sim_unfiltered": 831,
+      "n_sim_fixed_ban_a": 1,
+      "n_sim_commits_ban_a": 1
+    },
+    "ognl": {
+      "t0_repo": "2011-05-11",
+      "t_sim_start": "2011-05-25",
+      "s0": 2,
+      "s_end_repo": 27,
+      "n_hist_unfiltered": 298,
+      "n_sim_unfiltered": 19,
+      "n_sim_fixed_ban_a": 2,
+      "n_sim_commits_ban_a": 1
+    },
+    "santuario": {
+      "t0_repo": "2001-10-01",
+      "t_sim_start": "2005-10-10",
+      "s0": 106,
+      "s_end_repo": 131,
+      "n_hist_unfiltered": 96,
+      "n_sim_unfiltered": 55,
+      "n_sim_fixed_ban_a": 17,
+      "n_sim_commits_ban_a": 16
+    },
+    "thrift": {
+      "t0_repo": "2006-06-07",
+      "t_sim_start": "2007-08-15",
+      "s0": 32,
+      "s_end_repo": 57,
+      "n_hist_unfiltered": 23,
+      "n_sim_unfiltered": 84,
+      "n_sim_fixed_ban_a": 7,
+      "n_sim_commits_ban_a": 3
+    },
+    "validator": {
+      "t0_repo": "2002-01-06",
+      "t_sim_start": "2003-02-16",
+      "s0": 30,
+      "s_end_repo": 55,
+      "n_hist_unfiltered": 26,
+      "n_sim_unfiltered": 9,
+      "n_sim_fixed_ban_a": 6,
+      "n_sim_commits_ban_a": 3
+    },
+    "vfs": {
+      "t0_repo": "2002-07-16",
+      "t_sim_start": "2006-01-24",
+      "s0": 93,
+      "s_end_repo": 118,
+      "n_hist_unfiltered": 24,
+      "n_sim_unfiltered": 17,
+      "n_sim_fixed_ban_a": 2,
+      "n_sim_commits_ban_a": 1
+    },
+    "zookeeper": {
+      "t0_repo": "2007-11-03",
+      "t_sim_start": "2011-06-11",
+      "s0": 95,
+      "s_end_repo": 120,
+      "n_hist_unfiltered": 40,
+      "n_sim_unfiltered": 12,
+      "n_sim_fixed_ban_a": 0,
+      "n_sim_commits_ban_a": 0
+    }
+  },
+  "v4_online_feasibility": {
+    "tight": {
+      "mode": "online_arrival_cohort_diagnostic",
+      "n_online_groups": 2164,
+      "raw_feasible_pct": 100.0,
+      "n_chunks": 2164,
+      "chunk_feasible_pct": 100.0
+    },
+    "nominal": {
+      "mode": "online_arrival_cohort_diagnostic",
+      "n_online_groups": 2164,
+      "raw_feasible_pct": 100.0,
+      "n_chunks": 2164,
+      "chunk_feasible_pct": 100.0
+    },
+    "relaxed": {
+      "mode": "online_arrival_cohort_diagnostic",
+      "n_online_groups": 2164,
+      "raw_feasible_pct": 100.0,
+      "n_chunks": 2164,
+      "chunk_feasible_pct": 100.0
+    }
+  },
+  "zla_audit": {
+    "window_selection": "Stage A: unfiltered CREATION_DATE arrivals (s0 >= 2)",
+    "teams": "R1_Repo_CWE + Lift (K*=4, tau=0.50) from unfiltered df_hist (< T0)",
+    "c_i": "1.0 on clean_fixed; Laplace(alpha=5) by RULE from df_hist with CLOSE_DATE < T0_repo on with_unfixed",
+    "ban_a_filter": "Stage B: exact full_path match in techdebt_git_diff_cache.parquet with change_type in ('M','R_edit') AND LINES_ADDED > 0"
+  },
+  "hist_glob_ci_close_before_t0": 0.3334,
+  "hist_raw_snapshot_fix_rate": 0.8401,
+  "hist_rule_ci": {
+    "squid:ClassVariableVisibilityCheck": 0.3579,
+    "squid:ObjectFinalizeOverridenCallsSuperFinalizeCheck": 0.5238,
+    "squid:ObjectFinalizeOverridenCheck": 0.3333,
+    "squid:S1143": 0.4338,
+    "squid:S1145": 0.191,
+    "squid:S1148": 0.3727,
+    "squid:S1182": 0.8299,
+    "squid:S1201": 0.6445,
+    "squid:S1206": 0.3971,
+    "squid:S1210": 0.2292,
+    "squid:S1221": 0.2667,
+    "squid:S1244": 0.1822,
+    "squid:S1313": 0.3939,
+    "squid:S1317": 0.2084,
+    "squid:S1444": 0.2648,
+    "squid:S1764": 0.3542,
+    "squid:S1850": 0.381,
+    "squid:S1860": 0.2222,
+    "squid:S1862": 0.5556,
+    "squid:S1872": 0.5845,
+    "squid:S1948": 0.2874,
+    "squid:S2066": 0.6297,
+    "squid:S2068": 0.4444,
+    "squid:S2077": 0.4603,
+    "squid:S2111": 0.7067,
+    "squid:S2114": 0.4445,
+    "squid:S2116": 0.5238,
+    "squid:S2118": 0.2778,
+    "squid:S2153": 0.2843,
+    "squid:S2157": 0.3453,
+    "squid:S2175": 0.2778,
+    "squid:S2183": 0.2083,
+    "squid:S2184": 0.0767,
+    "squid:S2200": 0.2381,
+    "squid:S2236": 0.2424,
+    "squid:S2272": 0.6919,
+    "squid:S2273": 0.2778,
+    "squid:S2386": 0.7014
+  },
+  "note_excluded_unverified_closed": 14541
+}

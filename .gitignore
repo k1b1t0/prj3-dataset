@@ -50,9 +50,23 @@ raw/*
 !raw/morefixes_clean_fc.parquet
 !raw/cache/
 !raw/cache/*.json
-morefixes_experiments/
 draft/
 # Legacy archived code
 old/
+
+# --- Heavy raw / temp / git clone caches (repro-datasets) ---
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.zip
+deduplicated.parquet
+1002_vulnerabilities_backlog.jsonl
+repos_cache/
+**/repos_cache/
+morefixes-notebooks/cache/
+morefixes-notebooks/__pycache__/
 
 AGENTS.md

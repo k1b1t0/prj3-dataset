@@ -1,0 +1,85 @@
+{
+  "name": "sast_6repos",
+  "source_type": "sast_6repos",
+  "n_findings": 99,
+  "n_fixed": 99,
+  "n_unfixed": 0,
+  "n_fix_commits": 25,
+  "sprint_start": 1,
+  "sprint_end": 201,
+  "capacities": {
+    "tight": 8.0,
+    "nominal": 10.0,
+    "relaxed": 14.5
+  },
+  "n_projects": 4,
+  "projects": [
+    "giraph",
+    "mall-swarm",
+    "skywalking",
+    "train-ticket"
+  ],
+  "project_time_axis": {
+    "giraph": {
+      "n_findings": 1,
+      "t_start": "2015-06-08",
+      "t_end": "2015-06-08",
+      "rel_sprints": 1,
+      "active_sprints": 1,
+      "abs_sprint_range": [
+        1,
+        1
+      ]
+    },
+    "mall-swarm": {
+      "n_findings": 7,
+      "t_start": "2018-04-23",
+      "t_end": "2019-11-13",
+      "rel_sprints": 41,
+      "active_sprints": 4,
+      "abs_sprint_range": [
+        75,
+        116
+      ]
+    },
+    "skywalking": {
+      "n_findings": 50,
+      "t_start": "2018-11-28",
+      "t_end": "2026-07-03",
+      "rel_sprints": 199,
+      "active_sprints": 32,
+      "abs_sprint_range": [
+        91,
+        289
+      ]
+    },
+    "train-ticket": {
+      "n_findings": 41,
+      "t_start": "2018-01-03",
+      "t_end": "2019-12-04",
+      "rel_sprints": 51,
+      "active_sprints": 9,
+      "abs_sprint_range": [
+        68,
+        118
+      ]
+    }
+  },
+  "drop_counts": {
+    "edit_D": 956,
+    "unfixed_at_head": 711,
+    "build_failed_skip": 119,
+    "excluded_test": 19,
+    "sonar_unavailable": 188,
+    "sast_full_verified": 5,
+    "timeout_skip": 6
+  },
+  "cofix_finding_pct": 87.9,
+  "effort_dist": {
+    "1": 2,
+    "2": 9,
+    "3": 73,
+    "5": 13,
+    "8": 2
+  }
+}
